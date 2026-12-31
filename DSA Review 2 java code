@@ -1,20 +1,20 @@
 import java.util.*;
 
 public class MessVoice {
-
+    //Recursive method co3 
     static int analyse(int[] ratings, int n) {
         if (n == 0)
-            return 0;
-        return ratings[n - 1] + analyse(ratings, n - 1);
+            return 0;//base case
+        return ratings[n - 1] + analyse(ratings, n - 1);//recursive call
     }
-
+//Linear search to find the index of a student ID co4
     static int linearSearch(int[] ids, int key) {
         for (int i = 0; i < ids.length; i++)
             if (ids[i] == key)
                 return i;
         return -1;
     }
-
+//Binary search to find the index of a rating co4
     static int binarySearch(int[] a, int key) {
         int low = 0, high = a.length - 1;
 
@@ -30,7 +30,7 @@ public class MessVoice {
         }
         return -1;
     }
-
+//Main method to execute the program
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -39,14 +39,14 @@ public class MessVoice {
 
         int[] ids = new int[n];
         int[] ratings = new int[n];
-
+//for loop to take input of student IDs and their ratings
         for (int i = 0; i < n; i++) {
             System.out.print("Enter ID and rating (1-5): ");
-            ids[i] = sc.nextInt();
+            ids[i] = sc.nextInt(); 
             ratings[i] = sc.nextInt();
         }
 
-        int total = analyse(ratings, n);
+        int total = analyse(ratings, n);// recursion call
         System.out.println("Average rating: " + (double) total / n);
 
         System.out.print("Enter ID to search: ");
@@ -59,7 +59,7 @@ public class MessVoice {
         else
             System.out.println("Student not found");
 
-        Arrays.sort(ratings);
+        Arrays.sort(ratings);//sorting the ratings array for binary search
 
         System.out.print("Enter rating to search: ");
         int r = sc.nextInt();
